@@ -1,0 +1,195 @@
+#
+# TODO: Ajustar los tiempo de presentación
+#
+
+
+trial{
+		trial_duration =  $TIEMPO_TOTAL_TRIAL_ms;
+		trial_type = fixed;
+		#
+		#	Barajado de orden de presentación (posiciones) de las opciones en pantalla
+		#
+		$k = '1-int($random_value*3)';		#Se solicita un valor en el conjunto [-1,0,1]
+	   $t_marco = '1-int($random_value*3)'; #Se solicita un valor en el conjunto [-1,0,1]
+			
+		IF '$k == 0'; # La opción congruente (pos k) queda en el medio, (etiqueta 2)
+			$Etiqueta_2 = "Congruente";
+			$k2 = '2*(floor($random_value*2))-1';  # Si k == 0 --> quedan por repartir aleatoriamente los valores[-1 , 1] entre k2 y k3
+			IF '$k2 == -1';
+				$k3 = 1;
+				$Etiqueta_1 = "Neutro";
+				$Etiqueta_3 = "Incongruente";			
+			ENDIF;
+			IF '$k2 == 1';
+				$k3 = -1;
+				$Etiqueta_3 = "Neutro";
+				$Etiqueta_1 = "Incongruente";			
+			ENDIF;
+		ENDIF;
+		
+		IF '$k == 1'; # La opción congruente (pos k) queda en la tercera pos, (etiqueta 3)
+			$Etiqueta_3 = "Congruente";
+			$k2 = '-(floor($random_value*2))';  # Si no, si k == 1 -->  quedan por repartir aleatoriamente los valores [-1 , 0] entre k2 y k3
+			IF '$k2 == -1';
+				$k3 = 0;
+				$Etiqueta_1 = "Neutro";
+				$Etiqueta_2 = "Incongruente";			
+			ENDIF;
+			IF '$k2 == 0';
+				$k3 = -1;
+				$Etiqueta_2 = "Neutro";
+				$Etiqueta_1 = "Incongruente";			
+			ENDIF;
+		ENDIF;	
+		
+		IF '$k == -1'; # La opción congruente (pos k) queda en la primera pos, (etiqueta 3)
+			$Etiqueta_1 = "Congruente";
+			$k2 = '(floor($random_value*2))';  # Si no, si k == -1 --> quedan por repartir aleatoriamente los valores [0 , 1] entre k2 y k3
+			IF '$k2 == 1';
+				$k3 = 0;
+				$Etiqueta_3 = "Neutro";
+				$Etiqueta_2 = "Incongruente";		
+			ENDIF;
+			IF '$k2 == 0';
+				$k3 = 1;
+				$Etiqueta_2 = "Neutro";
+				$Etiqueta_3 = "Incongruente";		
+			ENDIF;
+		ENDIF;
+		
+		$TAMANO_FONT = 28;
+		$DESPLAZAMIENTO = 180;
+		
+		# Multiplicamos por 200 pixeles, para que de la posición real en pantalla.
+		$pos_k = '$k * $DESPLAZAMIENTO';
+		$pos_k2 = '$k2 * $DESPLAZAMIENTO';
+		$pos_k3 = '$k3 * $DESPLAZAMIENTO';
+		
+		#
+		# Calculamos los códigos para presentar en el fichero de log (sumamos 2 para que den códigos del 1 al 3)
+		# 1 = Congruente, 2= Neutro, 3 = Incongruente
+		$cod_k = '$k + 2';
+		$cod_k2 = '$k2 + 2';
+		$cod_k3 = '$k3 + 2';
+		
+	
+		#
+		# Presentación de fijación a tiempo 0
+		#
+		stimulus_event{
+			picture {
+			text {caption = "+"; font_size = 32; font_color = "64,64,64";};
+			x = 0; y = 0;
+			};
+			delta_time = 0;
+			code = "Cruz";	
+		};
+		
+		#
+		# Borrado de fijación a tiempo 1000 ms y presentación simultánea de audio
+		#
+		stimulus_event{
+			picture {};
+			code = "Borrado Cruz";
+			delta_time = 1000;
+		};
+		
+		stimulus_event{
+			sound{
+				wavefile { 
+					filename = $fichero; preload = true;
+				};
+			};		
+			code = $fichero;
+			delta_time = 0;
+		};  
+
+
+		#
+		# Se deja 1000ms en negro luego de los 4000ms ¿Se mantiene la presentación del marco 500ms antes de presentar las opciones?
+		# ¿Se presentan las opciones 500ms luego de los 1000ms del espacio en negro?
+		#
+		stimulus_event{
+			picture {};
+			code = "Pantalla negra";
+			delta_time = 4000;   #### 4000 milisegundos desde el inicio del audio (audio == 4sg)
+		};
+		
+				
+		#
+		#  Marco de Color
+		#
+		IF '$t_marco == -1'; 
+			stimulus_event{
+				picture{
+					box {height = 150; width = 750; color = $colorMarco;};
+					x = 0; y = 0;
+					box {height = 100; width = 700; color = "0,0,0";};
+					x = 0; y = 0;
+				};
+				code = $condicion;
+				delta_time = 500; 
+			};
+		ENDIF;
+		IF '$t_marco == 0'; 
+					stimulus_event{
+				picture{
+					box {height = 150; width = 750; color = $colorMarco;};
+					x = 0; y = 0;
+					box {height = 100; width = 700; color = "0,0,0";};
+					x = 0; y = 0;
+				};
+				code = $condicion;
+				delta_time = 1000; 
+			};
+		ENDIF;
+		IF '$t_marco == 1'; 
+			stimulus_event{
+				picture{
+					box {height = 150; width = 750; color = $colorMarco;};
+					x = 0; y = 0;
+					box {height = 100; width = 700; color = "0,0,0";};
+					x = 0; y = 0;
+				};
+				code = $condicion;
+				delta_time = 1500; 
+			};
+		ENDIF;		
+				
+				
+				
+				
+				
+		stimulus_event{
+	
+			picture{
+				box {height = 150; width = 750; color = $colorMarco;};
+				x = 0; y = 0;
+				box {height = 100; width = 700; color = "0,0,0";};
+				x = 0; y = 0;
+				text {caption = $respCong; font_size = $TAMANO_FONT; } "Opcion_1b_$item";
+				x = $pos_k; y = 0;
+				text {caption = $respNeut; font_size = $TAMANO_FONT; } "Opcion_2b_$item";
+				x = $pos_k2; y = 0;
+				text {caption = $respIncong; font_size = $TAMANO_FONT; } "Opcion_3b_$item";
+				x = $pos_k3; y = 0;
+			}"Opciones_b_$item";
+			code = "Presentado: $Etiqueta_1, $Etiqueta_2, $Etiqueta_3";
+			delta_time = 500;
+			duration = response;
+		};
+		
+		#
+		# SE PONE EN NEGRO SI CONTESTA ANTES
+		#
+		stimulus_event{
+			picture {};
+		};		
+		
+		#
+		# Actualiza el contador de pulsos para que el próximo trial espere dicho pulso
+		#
+	   $PULSO_NUMERO = '$PULSO_NUMERO + $NUMERO_TR_POR_TRIAL';
+};
+
+

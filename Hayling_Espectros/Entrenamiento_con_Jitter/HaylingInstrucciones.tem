@@ -1,0 +1,26 @@
+
+trial{
+		trial_duration =  forever;
+		trial_type = first_response;
+		
+		stimulus_event{
+			picture {
+			text {caption = "$texto \n (Presione la barra para continuar)"; font_size = 17; font_color = "196,196,196";};
+			x = 0; y = 0;
+			};
+			code = "$codigo";	
+		};
+		
+		stimulus_event{
+			sound{
+				wavefile { 
+					filename = $fichero; preload = true;
+				};
+			};		
+			code = $fichero;
+		};  
+
+		
+};
+
+

@@ -1,0 +1,2 @@
+Script para verificar anomalías en log (pulsos múltiples). 
+Se ejecuta desde Matlab.

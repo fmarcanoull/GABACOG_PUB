@@ -1,0 +1,18 @@
+		
+trial{
+		trial_duration = forever;
+		trial_type = correct_response;
+		
+		picture{
+			box {height = 600; width = 800; color = $boxColr;};
+			x = 0; y = 0;
+			box {height = 598; width = 798; color = "0,0,0";};
+			x = 0; y = 0;
+			text {caption = $msg; font_size = 24; font_color = $colr;};
+			x = 0; y = 0;
+		};
+		code = $label;
+		target_button = $tgt;
+};
+	
+
